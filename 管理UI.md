@@ -39,7 +39,7 @@ Zigbee Device的管理分为三部分
 勾选设备，点击编辑可以进行对设备名字和类型的修改。
 
 新加入的设备类型预设均为XY_SWITCH, 如果该设备是传感器类型，请在编辑中更改，不然系统无法正确读取数据
-设备类型请参看[这里]()
+设备类型请参看[这里](https://github.com/ygl-rg/rxg-wiki/wiki/Zigbee%E8%AE%BE%E5%A4%87%E7%B1%BB%E5%9E%8B)
 
 http://localhost:8000/rxg/entry 为进入应用界面
 
