@@ -23,7 +23,7 @@ JQuery version:
             dataType: "json"
            });
 
-PHP version (with Guzzle)[http://docs.guzzlephp.org/en/stable/]:
+PHP version [with Guzzle](http://docs.guzzlephp.org/en/stable/):
 
     $r = $client->request('POST', 'service_host', ['json' => ['method' => 'ListDevice', 'params':[['list_no'=>'all']], 'id'=>1 ]]);
 
