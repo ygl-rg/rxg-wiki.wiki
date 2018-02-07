@@ -1,19 +1,27 @@
 API References
 ===================
 
-### Tenant API
+### Elastic Monitoring API
 
-##### &nbsp; url: http://server-url/y/a7/api/agri for http, "id" is always 1
+##### &nbsp; url: http://localhost:8000/rxg/api/em for http, "id" is always 1
 
-#### &nbsp; Login
+#### &nbsp; ListDevice
 
-> format: {"method": "Login", "params":[{"uid": user id, "pwd": password}], "id": 1}
+> format: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
 
-> return: {"uid": user id, "sessionid": session id, "expiry": expiry timestamp}
+> return: array of device
 
-> if either user id  or password is invalid, following error msgs might be returned
+>  1. list_no "switch" return all switches
+>   2. list_no "sensor" return all sensors
+>   3. list_no "all" return all devices except XY_GW
 
-> {"error": {"declaredType": "NoUser"}} or {"error": {"declaredType": "PwdErr"}}
+> example (python): 
+
+> resp = requests.post("url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
+
+> res = resp.json()
+
+> print res['result'], res['error']
 
 #### &nbsp; GetGroupInfo
 
