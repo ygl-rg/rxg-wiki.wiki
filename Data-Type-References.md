@@ -1,78 +1,43 @@
 Data Type References
 ===============
 
-### &nbsp; Group
+### &nbsp; User
 > {
 > "id": string,
-> "name": string
+> "password": string
+> "uno": string
 > }
 
-### &nbsp; SerialDevice
+uno: root, watcher and operator. only root and operator can switch on/off switches.
+
+### &nbsp; ZbDevice Zigbee Device
 > {
 
-> "deviceid": string,
+> "id": string,
 
-> "ownerid": a.k.a tracker id,
+> "nid": integer, network id, every joined network device has a network id
 
 > "name": string,
 
-> "mode": string, "manual" or "auto"
+> "device_no": string, device type see [here]()
 
-> "loc": GeoJson Object
+> "vals": array of values, see [here]()
 
-> "groupid": string
-
-> "nid": integer, internal use only
+> "uts": updated timestamp
 
 > "uts": latest updated timestamp
 
 > }
 
-### &nbsp; LoginInfo
-> {
-> "uid": user id/account,
-> "sessionid"
-> "expiry": timestamp 
-> }
 
-### &nbsp; GroupInfo
+### &nbsp; DeviceData
 
 > {
 
-> "groupids": [groupid,...],
+> "deviceid": string,
 
-> "groups": [group object,...],
+> "vals": array of values
 
-> }
-
-### &nbsp; RelaySwitch
-
-> {
-
-> "switchid": string, unique
-
-> "ownerid": serial device id,
-
-> "nid": integer, internal use only
-
-> "status": string, "ON" "OFF" "WAIT_FOR_OFF"
-
-> }
-
-### &nbsp; SensorData
-
-> {
-
-> "sensorid": string,
-
-> "val": floating,
-
-> "sensor_no": sensor type,
-
-> "name": string,
-
-> "val_unit": value unit name
-
-> "ownerid": serial device id
+> "cts": timestamp, created time
 
 > }
