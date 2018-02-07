@@ -19,9 +19,9 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 
 > "name": string,
 
-> "device_no": string, device type see [here]()
+> "device_no": string, device type see [here](https://github.com/ygl-rg/rxg-wiki/wiki/Zigbee-Device-Type)
 
-> "vals": array of values, see [here]()
+> "vals": array of values, see [here](https://github.com/ygl-rg/rxg-wiki/wiki/Zigbee-Device-Type)
 
 > "uts": updated timestamp
 
