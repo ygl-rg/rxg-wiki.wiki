@@ -47,21 +47,50 @@ API References
 
 > this function will return XY_SWITCH type devices with status ON. There is an extra field called 
 > remaining_seconds which indicates the remaining ON seconds.
-> if there is no device with stauts ON, this function will return an empty array
+> if there is no device with status ON, this function will return an empty array
 
-#### &nbsp; FindRelaySwitch
+> example (python): 
 
-> format: {"method": "FindRelaySwitch", "params": [sessionid, {"serial_deviceids": [device id,...], "status_only": boolean}, "id": 1]
+> resp = requests.post(url, json={"method": "GetSwitchOnInfo", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
 
-> if status_only is true, only switch status will be returned.
-> return: {"relay_switch_tbls": [RelaySwitch obj,...], "serial_device_tbls": [SerialDevice obj,...]}
+> res = resp.json()
 
-> RelaySwitch contains extra fields such as remaining_seconds & scheduleid
+> print res['result'], res['error']
 
-> remaining_seconds is available when switch status is ON.
+#### &nbsp; OpenSwitch
 
-> SerialDevice contains mode & uts. 
+> format: {"method": "OpenSwitch", "params": [{"deviceids": [], "working_seconds": integer, "uid", "pwd"}, "id": 1]
 
+> return: "ok"
+
+> caller need to provide uid and password by which OpenSwitch is authorized. 
+> user must be root or operator.
+
+> example (python): 
+
+> resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"deviceids": ["0121221","1212111"], "working_seconds": 60, "uid": "operator", "pwd": "test"}], "id": 1})
+
+> res = resp.json()
+
+> print res['result'], res['error']
+
+
+#### &nbsp; CloseSwitch
+
+> format: {"method": "CloseSwitch", "params": [{"deviceids": [], "uid", "pwd"}, "id": 1]
+
+> return: "ok"
+
+> caller need to provide uid and password by which OpenSwitch is authorized. 
+> user must be root or operator.
+
+> example (python): 
+
+> resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
+
+> res = resp.json()
+
+> print res['result'], res['error']
 
 #### &nbsp; FindLatestSensorData
 
