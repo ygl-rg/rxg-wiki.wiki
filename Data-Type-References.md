@@ -15,7 +15,7 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 
 > "id": string,
 
-> "nid": integer, network id, every joined network device has a network id
+> "nid": integer 
 
 > "name": string,
 
@@ -28,6 +28,8 @@ uno: root, watcher and operator. only root and operator can switch on/off switch
 > "uts": latest updated timestamp
 
 > }
+
+nid is network id, every joined network device has a network id.
 
 
 ### &nbsp; DeviceData
