@@ -92,16 +92,10 @@ API References
 
 > print res['result'], res['error']
 
-#### &nbsp; FindLatestSensorData
-
-> format: {"method": "FindLatestSensorData", "params": [sessionid, {"ownerids": [owner id,...]}, "id": 1]
-
-> return: {"ownerids": [owner id,...], "data_tbl": {ownerid:[sensor data,...]}}
-
 
 #### &nbsp; EnableScan
 
-> format: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean}, "id": 1]
+> format: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean, "uid", "pwd"}, "id": 1]
 
 > return: "ok"
 
@@ -110,11 +104,22 @@ API References
 > Caution: it will affect switch auto off detection and fetching sensor values.
 
 
-#### &nbsp; SwitchSerialDeviceMode
+#### &nbsp; FindSensorMinsAvgLog
 
-> format: {"method": "SwitchSerialDeviceMode", "params": [sessionid, {"deviceid", "mode"}, "id": 1]
+> format: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
 
-> return: {"deviceid", "mode"}
+> return: {"sensorids":[], "log_tbl": {sensorid->[mins data,...]},
+           "sensors_tbl": {sensorid->sensor tbl}, "ts_series": [series of timestamp]}
 
-> mode can be AUTO or MANUAL
- 
+> this function returns last specified hours sensor average record with sepecified minutes interval.
+> sensor id herein refers to device id.
+
+> example (python): 
+
+> resp = requests.post(url, json={"method": "FindSensorMinsAvgLog", "params": [{"deviceids": ["0121221","1212111"], "hours": 24, "mins_interval": 5}], "id": 1})
+
+> res = resp.json()
+
+> print res['result'], res['error']
+
+> in this example, We are asking for system returning last 24 hours data with 5 minutes interval.
