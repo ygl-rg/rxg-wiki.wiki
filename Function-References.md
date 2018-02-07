@@ -17,23 +17,37 @@ API References
 
 > example (python): 
 
-> resp = requests.post("url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
+> resp = requests.post(url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
 
 > res = resp.json()
 
 > print res['result'], res['error']
 
-#### &nbsp; GetGroupInfo
 
-> format: {"method": "GetGroupInfo", "params":[sessionid], "id": 1}
+#### &nbsp; FindDevice
 
-> return: GroupInfo object
+> format: {"method": "FindDevice", "params":[{"deviceids": []}], "id": 1}
 
-#### &nbsp; GetSerialDevicesByGroup
+> return: array of devices
 
-> format: {"method": "GetSerialDevicesByGroup", "params": [sessionid, {"groupids": [group id,...]}], "id": 1}
+> example (python): 
 
-> return: [SerialDevice obj, ...]
+> resp = requests.post(url, json={"method": "FindDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+
+> res = resp.json()
+
+> print res['result'], res['error']
+
+
+#### &nbsp; GetSwitchOnInfo
+
+> format: {"method": "GetSwitchOnInfo", "params": [{"deviceids": []}], "id": 1}
+
+> return: array of devices
+
+> this function will return XY_SWITCH type devices with status ON. There is an extra field called 
+> remaining_seconds which indicates the remaining ON seconds.
+> if there is no device with stauts ON, this function will return an empty array
 
 #### &nbsp; FindRelaySwitch
 
