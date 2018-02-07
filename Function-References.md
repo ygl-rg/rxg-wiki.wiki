@@ -99,13 +99,15 @@ API References
 > return: {"ownerids": [owner id,...], "data_tbl": {ownerid:[sensor data,...]}}
 
 
-#### &nbsp; FindSensorMinsAvgLog
+#### &nbsp; EnableScan
 
-> format: {"method": "FindSensorMinsAvgLog", "params": [sessionid, {"sensorids": [sensor id,...], "start_ts": utc timestamp, "stop_ts": utc timestamp}, "id": 1]
+> format: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean}, "id": 1]
 
-> return: {"sensorids": [sensor id,...], "log_tbl": {sensorid:[sensor mins data,...]}}
+> return: "ok"
 
-> this method is to fetch sensor average value per minute.
+> this function is to enable/disable scanning devices. By default, all devices are scanned however
+> if you want to temporarily disable some devices, this function will be used. 
+> Caution: it will affect switch auto off detection and fetching sensor values.
 
 
 #### &nbsp; SwitchSerialDeviceMode
