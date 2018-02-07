@@ -1,5 +1,5 @@
 1. XY_SWITCH ---> relay switch vals ["ON"]
-2. XY_GW ---> coordinator, usually you don't need to use it 
+2. XY_GW ---> coordinator, usually you don't need to config it manually. 
 3. XY_TEMPERATURE_HUMIDITY_SENSOR ---> temperature humidity sensor vals [temperature(unit: degree),humidity(unit:%)] 
 4. XY_ILLUMINATION_SENSOR ---> illumination sensor vals [unit: lux]
 5. XY_LIQUID_LEVEL_SENSOR ---> liquid level sensor vals [liquid level(unit: meter)]
