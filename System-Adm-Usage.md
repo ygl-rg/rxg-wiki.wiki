@@ -25,7 +25,7 @@ Zigbee Device Adm is a bit complicated. There are three parts:
 
 Let's start from device registration. 
 
-clicking button "register device", a new UI will be shown. This new UI can be accessed via
+clicking button "register device", a new UI will be shown. This new UI can also be accessed via
 (http://localhost:8000/rxg/adm/synczbdevice). There are two buttons:
 
 1. probe new terminal
