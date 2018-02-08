@@ -25,16 +25,17 @@ Zigbee Device Adm is a bit complicated. There are three parts:
 
 Let's start from device registration. 
 
-clicking button "register device", a new UI will be shown.
-点击注册设备,新的UI上有两个按钮
-1. 搜索新设备
-2. 同步设备
+clicking button "register device", a new UI will be shown. This new UI can be accessed via
+(http://localhost:8000/rxg/adm/synczbdevice). There are two buttons:
 
-点击搜索新设备, 协调器会打开60秒，如果有新的设备加入,那么会显示在下列的列表。可以多次点击搜索新设备，直到完成。
+1. probe new terminal
+2. sync terminal
 
-勾选搜索的设备，点击同步可以把该设备保存在数据库。
+clicking "probe new terminal", Gateway will open network for 60 seconds. Any successful joined network device will be shown on the list. You can click "probe new terminal" several times until all new devices are shown.
 
-注意: 如果不做同步操作而离开该页面,那么设备将不会被保存, 相同的设备可以重复同步，系统会保留原有的信息。
+Selecting these new devices, clicking "sync terminal" and these devices will be synchronized to Gateway.
+
+Caution: leaving this UI without synchronization will lead to those new joined devices become unreachable. So make sure they have synchronized. Repeated synchronization is safe.
 
 回到 http://localhost:8000/rxg/adm/zbdevice
 
