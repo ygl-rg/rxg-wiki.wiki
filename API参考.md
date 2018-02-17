@@ -1,15 +1,15 @@
-##### &nbsp; rxg api基于http, 当前只支持POST方式
+##### &nbsp; rxg api基于http, 当前只支持POST方式请求. 数据格式为[json](http://json.org)
 
 
 ##### &nbsp; url: http://localhost:8000/rxg/api/em
       
       请把localhost改为rxg实际的IP或者域名, 例如http://10.10.10.1:8000/rxg/api/em
 
-#### &nbsp; ListDevice
+#### &nbsp; ListDevice (列出
 
-> format: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
+> 格式: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
 
-> return: array of device
+> return: device列表
 
 >  1. list_no "switch" return all switches
 >   2. list_no "sensor" return all sensors
