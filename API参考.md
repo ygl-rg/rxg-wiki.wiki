@@ -5,23 +5,26 @@
       
       请把localhost改为rxg实际的IP或者域名, 例如http://10.10.10.1:8000/rxg/api/em
 
-#### &nbsp; ListDevice (列出
+#### &nbsp; ListDevice (列出设备)
 
-> 格式: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
+格式: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
 
-> return: device列表
+返回: device列表
 
->  1. list_no "switch" return all switches
->   2. list_no "sensor" return all sensors
->   3. list_no "all" return all devices except XY_GW
+|list_no参数|备注|
+|-|-|
+|switch|返回所有开关|
+|sensor|返回所有传感器|
+|all|返回全部设备(XY_GW除外)|
 
-> example (python): 
 
-> resp = requests.post(url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
+例子 (python): 
 
-> res = resp.json()
+resp = requests.post(url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
 
-> print res['result'], res['error']
+res = resp.json()
+
+print res['result'], res['error']
 
 
 #### &nbsp; FindDevice
