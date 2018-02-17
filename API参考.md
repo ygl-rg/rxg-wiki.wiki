@@ -1,4 +1,4 @@
-##### &nbsp; rxg api基于http, 当前只支持POST方式请求. 数据格式为[json](http://json.org)
+##### &nbsp; rxg api基于http, 当前只支持POST方式请求. 数据格式为[json](http://json.org), 请求方式为[jsonrpc 1.0](http://www.jsonrpc.org/specification_v1)
 
 
 ##### &nbsp; url: http://localhost:8000/rxg/api/em
@@ -51,50 +51,49 @@ print res['result'], res['error']
 该方法返回状态为开的XY_SWITCH类型的设备。在每个记录有一个额外的字段remaining_seconds,该字段表示设备剩余开启时长。
 如果当前没有状态为开的设备,该方法返回空的列表。
 
+例子 (python): 
 
-> example (python): 
+resp = requests.post(url, json={"method": "GetSwitchOnInfo", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
 
-> resp = requests.post(url, json={"method": "GetSwitchOnInfo", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+res = resp.json()
 
-> res = resp.json()
-
-> print res['result'], res['error']
-
-#### &nbsp; OpenSwitch
-
-> format: {"method": "OpenSwitch", "params": [{"deviceids": [], "working_seconds": integer, "uid", "pwd"}, "id": 1]
-
-> return: "ok"
-
-> caller need to provide uid and password by which OpenSwitch is authorized. 
-> user must be root or operator.
-
-> example (python): 
-
-> resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"deviceids": ["0121221","1212111"], "working_seconds": 60, "uid": "operator", "pwd": "test"}], "id": 1})
-
-> res = resp.json()
-
-> print res['result'], res['error']
+print res['result'], res['error']
 
 
-#### &nbsp; CloseSwitch
+#### &nbsp; OpenSwitch (打开开关)
 
-> format: {"method": "CloseSwitch", "params": [{"deviceids": [], "uid", "pwd"}, "id": 1]
+格式: {"method": "OpenSwitch", "params": [{"deviceids": [], "working_seconds": integer, "uid", "pwd"}, "id": 1]
 
-> return: "ok"
+返回: "ok"
 
-> caller need to provide uid and password by which OpenSwitch is authorized. 
-> user must be root or operator.
 
-> example (python): 
+必须提供用户名和密码以供验证,只有用户类型为root或者operator有操作权限。
 
-> resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
+例子 (python): 
 
-> res = resp.json()
+resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"deviceids": ["0121221","1212111"], "working_seconds": 60, "uid": "operator", "pwd": "test"}], "id": 1})
 
-> print res['result'], res['error']
+res = resp.json()
 
+print res['result'], res['error']
+
+
+#### &nbsp; CloseSwitch (关闭开关)
+
+格式: {"method": "CloseSwitch", "params": [{"deviceids": [], "uid", "pwd"}, "id": 1]
+
+返回: "ok"
+
+必须提供用户名和密码以供验证,只有用户类型为root或者operator有操作权限。
+
+例子 (python): 
+```python
+resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
+
+res = resp.json()
+
+print res['result'], res['error']
+```
 
 #### &nbsp; EnableScan
 
