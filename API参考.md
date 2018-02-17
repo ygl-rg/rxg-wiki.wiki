@@ -27,30 +27,30 @@ res = resp.json()
 print res['result'], res['error']
 
 
-#### &nbsp; FindDevice
+#### &nbsp; FindDevice (查找设备)
 
-> format: {"method": "FindDevice", "params":[{"deviceids": []}], "id": 1}
+格式: {"method": "FindDevice", "params":[{"deviceids": []}], "id": 1}
 
-> return: array of devices
+返回: 设备列表
 
-> example (python): 
+例子 (python): 
 
-> resp = requests.post(url, json={"method": "FindDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+resp = requests.post(url, json={"method": "FindDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
 
-> res = resp.json()
+res = resp.json()
 
-> print res['result'], res['error']
+print res['result'], res['error']
 
 
-#### &nbsp; GetSwitchOnInfo
+#### &nbsp; GetSwitchOnInfo (获取开关开启时信息)
 
-> format: {"method": "GetSwitchOnInfo", "params": [{"deviceids": []}], "id": 1}
+格式: {"method": "GetSwitchOnInfo", "params": [{"deviceids": []}], "id": 1}
 
-> return: array of devices
+返回: 设备列表
 
-> this function will return XY_SWITCH type devices with status ON. There is an extra field called 
-> remaining_seconds which indicates the remaining ON seconds.
-> if there is no device with status ON, this function will return an empty array
+该方法返回状态为开的XY_SWITCH类型的设备。在每个记录有一个额外的字段remaining_seconds,该字段表示设备剩余开启时长。
+如果当前没有状态为开的设备,该方法返回空的列表。
+
 
 > example (python): 
 
