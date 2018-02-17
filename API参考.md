@@ -41,13 +41,13 @@ print res['result'], res['error']
 返回: 设备列表
 
 例子 (python): 
-
+```python
 resp = requests.post(url, json={"method": "FindDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
 
 res = resp.json()
 
 print res['result'], res['error']
-
+```
 
 &nbsp;
 
