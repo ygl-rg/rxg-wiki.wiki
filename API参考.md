@@ -95,33 +95,31 @@ res = resp.json()
 print res['result'], res['error']
 ```
 
-#### &nbsp; EnableScan
+#### &nbsp; EnableScan (激活扫描)
 
-> format: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean, "uid", "pwd"}, "id": 1]
+格式: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean, "uid", "pwd"}, "id": 1]
 
-> return: "ok"
+返回: "ok"
 
-> this function is to enable/disable scanning devices. By default, all devices are scanned however
-> if you want to temporarily disable some devices, this function will be used. 
-> Caution: it will affect switch auto off detection and fetching sensor values.
+该方法用于激活/屏蔽扫描设备。系统预设会扫描所有的设备。如果需要临时屏蔽扫描某些设备,可以使用该方法。
+注意: 该方法会影响自动探测开关和读取传感器数值。
 
+#### &nbsp; FindSensorMinsAvgLog (查找传感器平均值记录)
 
-#### &nbsp; FindSensorMinsAvgLog
+格式: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
 
-> format: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
+返回: {"sensorids":[], "log_tbl": {sensorid->[mins data,...]}, "sensors_tbl": {sensorid->sensor tbl}, "ts_series": [series of timestamp]}
 
-> return: {"sensorids":[], "log_tbl": {sensorid->[mins data,...]},
-           "sensors_tbl": {sensorid->sensor tbl}, "ts_series": [series of timestamp]}
+该方法返回指定小时范围内指定分钟间隔的传感器读数的平均值。sensor id由device id生成。
 
-> this function returns last specified hours sensor average record with sepecified minutes interval.
-> sensor id herein refers to device id.
+例子 (python): 
 
-> example (python): 
+```python
+resp = requests.post(url, json={"method": "FindSensorMinsAvgLog", "params": [{"deviceids": ["0121221","1212111"], "hours": 24, "mins_interval": 5}], "id": 1})
 
-> resp = requests.post(url, json={"method": "FindSensorMinsAvgLog", "params": [{"deviceids": ["0121221","1212111"], "hours": 24, "mins_interval": 5}], "id": 1})
+res = resp.json()
 
-> res = resp.json()
+print res['result'], res['error']
+```
 
-> print res['result'], res['error']
-
-> in this example, We are asking for system returning last 24 hours data with 5 minutes interval.
+在该例子,我们请求系统返回过去24小时内每5分钟的读数的平均值。
