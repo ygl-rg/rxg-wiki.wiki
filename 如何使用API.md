@@ -29,7 +29,7 @@ $.ajax({type: "POST",
 
 PHP版本[使用Guzzle](http://docs.guzzlephp.org/en/stable/):
 ```php
-    $r = $client->request('POST', 'service_host', ['json' => ['method' => 'ListDevice', 'params':[['list_no'=>'all']], 'id'=>1 ]]);
+$r = $client->request('POST', 'service_host', ['json' => ['method' => 'ListDevice', 'params': [['list_no'=>'all']], 'id'=>1 ]]);
 ```
 
 
