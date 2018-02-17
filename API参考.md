@@ -1,9 +1,9 @@
-API References
-===================
+##### &nbsp; rxg api基于http, 当前只支持POST方式
 
-### Elastic Monitoring API
 
-##### &nbsp; url: http://localhost:8000/rxg/api/em for http, "id" is always 1
+##### &nbsp; url: http://localhost:8000/rxg/api/em
+      
+      请把localhost改为rxg实际的IP或者域名, 例如http://10.10.10.1:8000/rxg/api/em
 
 #### &nbsp; ListDevice
 
