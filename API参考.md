@@ -5,6 +5,9 @@
       
       请把localhost改为rxg实际的IP或者域名, 例如http://10.10.10.1:8000/rxg/api/em
 
+&nbsp;
+
+
 #### &nbsp; ListDevice (列出设备)
 
 格式: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
@@ -20,11 +23,15 @@
 
 例子 (python): 
 
+```python
 resp = requests.post(url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
 
 res = resp.json()
 
 print res['result'], res['error']
+```
+
+&nbsp;
 
 
 #### &nbsp; FindDevice (查找设备)
@@ -42,6 +49,9 @@ res = resp.json()
 print res['result'], res['error']
 
 
+&nbsp;
+
+
 #### &nbsp; GetSwitchOnInfo (获取开关开启时信息)
 
 格式: {"method": "GetSwitchOnInfo", "params": [{"deviceids": []}], "id": 1}
@@ -53,11 +63,15 @@ print res['result'], res['error']
 
 例子 (python): 
 
+```python
 resp = requests.post(url, json={"method": "GetSwitchOnInfo", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
 
 res = resp.json()
 
 print res['result'], res['error']
+```
+
+&nbsp;
 
 
 #### &nbsp; OpenSwitch (打开开关)
@@ -71,11 +85,15 @@ print res['result'], res['error']
 
 例子 (python): 
 
+```python
 resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"deviceids": ["0121221","1212111"], "working_seconds": 60, "uid": "operator", "pwd": "test"}], "id": 1})
 
 res = resp.json()
 
 print res['result'], res['error']
+```
+
+&nbsp;
 
 
 #### &nbsp; CloseSwitch (关闭开关)
@@ -94,6 +112,9 @@ res = resp.json()
 
 print res['result'], res['error']
 ```
+
+&nbsp;
+
 
 #### &nbsp; EnableScan (激活扫描)
 
