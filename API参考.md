@@ -125,6 +125,9 @@ print res['result'], res['error']
 该方法用于激活/屏蔽扫描设备。系统预设会扫描所有的设备。如果需要临时屏蔽扫描某些设备,可以使用该方法。
 注意: 该方法会影响自动探测开关和读取传感器数值。
 
+&nbsp;
+
+
 #### &nbsp; FindSensorMinsAvgLog (查找传感器平均值记录)
 
 格式: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
