@@ -14,11 +14,11 @@
 
 返回: device列表
 
-|list_no参数|备注|
-|-|-|
-|switch|返回所有开关|
-|sensor|返回所有传感器|
-|all|返回全部设备(XY_GW除外)|
+|list_no参数|类型|备注|
+|-|-|-|
+|switch|string|返回所有开关|
+|sensor|string|返回所有传感器|
+|all|string|返回全部设备(XY_GW除外)|
 
 
 例子 (python): 
