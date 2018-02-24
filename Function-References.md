@@ -1,4 +1,4 @@
-API References
+Function References
 ===================
 
 ### Elastic Monitoring API
