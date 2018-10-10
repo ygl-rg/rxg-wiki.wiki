@@ -25,56 +25,26 @@ res = resp.json()
 print(res['result'])
 ```
 
-#### &nbsp; FindDevice
-
-> format: {"method": "FindDevice", "params":[{"deviceids": []}], "id": 1}
-
-> return: array of devices
-
-> example (python): 
-
-> resp = requests.post(url, json={"method": "FindDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
-
-> res = resp.json()
-
-> print res['result'], res['error']
-
-
-#### &nbsp; GetSwitchOnInfo
-
-> format: {"method": "GetSwitchOnInfo", "params": [{"deviceids": []}], "id": 1}
-
-> return: array of devices
-
-> this function will return XY_SWITCH type devices with status ON. There is an extra field called 
-> remaining_seconds which indicates the remaining ON seconds.
-> if there is no device with status ON, this function will return an empty array
-
-> example (python): 
-
-> resp = requests.post(url, json={"method": "GetSwitchOnInfo", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
-
-> res = resp.json()
-
-> print res['result'], res['error']
-
 #### &nbsp; OpenSwitch
 
-> format: {"method": "OpenSwitch", "params": [{"deviceids": [], "working_seconds": integer, "uid", "pwd"}, "id": 1]
+format: {"method": "OpenSwitch", "params": [{"arg":{"deviceid": "xxxx"}, "pwd"}, "id": 1]
 
-> return: "ok"
+return: device info
 
-> caller need to provide uid and password by which OpenSwitch is authorized. 
-> user must be root or operator.
+|name|type|remark|
+|-|-|-|
+|pwd|string|password|
+|arg|json object|{"deviceid":device id} device id is a string|
 
-> example (python): 
+example: 
 
-> resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"deviceids": ["0121221","1212111"], "working_seconds": 60, "uid": "operator", "pwd": "test"}], "id": 1})
+```python
+resp = requests.post(url, json={"method": "OpenSwitch", "params": [{"arg":{"deviceid": "01235"}, "pwd": "test"}], "id": 1})
 
-> res = resp.json()
+res = resp.json()
 
-> print res['result'], res['error']
-
+print(res['result'])
+```
 
 #### &nbsp; CloseSwitch
 
