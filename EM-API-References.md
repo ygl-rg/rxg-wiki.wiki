@@ -16,14 +16,13 @@ return: array of device
 |switch|string|list all switches|
 |sensor|string|list all sensors|
 |all|string|list all devices|
-
-> example (python): 
+ 
 ```python
 resp = requests.post(url, json={"method": "ListDevice", "params": [{"list_no": "all"}], "id": 1})
 
-> res = resp.json()
+res = resp.json()
 
-print res['result'], res['error']
+print(res['result'])
 ```
 
 #### &nbsp; FindDevice
