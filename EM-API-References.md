@@ -10,6 +10,11 @@ Function References
 > format: {"method": "ListDevice", "params":[{"list_no": switch, sensor or all}], "id": 1}
 
 > return: array of device
+|list_no|type|remark|
+|-|-|-|
+|switch|string|list all switches|
+|sensor|string|list all sensors|
+|all|string|list all devices|
 
 >  1. list_no "switch" return all switches
 >   2. list_no "sensor" return all sensors
