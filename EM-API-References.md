@@ -1,6 +1,3 @@
-Function References
-===================
-
 ### Elastic Monitoring API
 
 ##### &nbsp; url: http://localhost:8000/rxg/api/em for http, "id" is always 1
