@@ -48,20 +48,23 @@ print(res['result'])
 
 #### &nbsp; CloseSwitch
 
-> format: {"method": "CloseSwitch", "params": [{"deviceids": [], "uid", "pwd"}, "id": 1]
+format: {"method": "CloseSwitch", "params": [{"arg":{"deviceid": "01234"}, "pwd"}, "id": 1]
 
-> return: "ok"
+return: device info
 
-> caller need to provide uid and password by which OpenSwitch is authorized. 
-> user must be root or operator.
+|name|type|remark|
+|-|-|-|
+|pwd|string|password|
+|arg|json object|{"deviceid":device id} device id is a string|
 
-> example (python): 
 
-> resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
+```python
+resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
 
-> res = resp.json()
+res = resp.json()
 
-> print res['result'], res['error']
+print(res['result'])
+```
 
 
 #### &nbsp; EnableScan
