@@ -69,6 +69,8 @@ print(res['result'])
 
 #### &nbsp; SampleSensor
 
+retrieving sensor data
+
 format: {"method": "SampleSensor", "params": [{"deviceids": [], "sample_count": integer}, "id": 1]
 
 return: sample info
@@ -87,10 +89,9 @@ result:
 |-|-|-|
 |sensorids|array of string|
 |log_tbl|json object|{sensorid: [sampling data,...]}|
-|sensors_tbl|json object|{sensorid: sensor info}|
 
 
-sampling data
+sampling data format:
 
 |name|type|remark|
 |-|-|-|
@@ -100,22 +101,36 @@ sampling data
 |val|double|sensor value|
 |cts|integer|created timestamp|
 
-#### &nbsp; FindSensorMinsAvgLog
+#### &nbsp; ReadDevice
 
-> format: {"method": "FindSensorMinsAvgLog", "params": [{"deviceids":[], "hours": integer, "mins_interval": integer}, "id": 1]
+reading latest device status
 
-> return: {"sensorids":[], "log_tbl": {sensorid->[mins data,...]},
-           "sensors_tbl": {sensorid->sensor tbl}, "ts_series": [series of timestamp]}
+format: {"method": "ReadDevice", "params": [{"deviceids":[]}, "id": 1]
 
-> this function returns last specified hours sensor average record with sepecified minutes interval.
-> sensor id herein refers to device id.
+return: array of device
 
-> example (python): 
+parameters:
 
-> resp = requests.post(url, json={"method": "FindSensorMinsAvgLog", "params": [{"deviceids": ["0121221","1212111"], "hours": 24, "mins_interval": 5}], "id": 1})
+|name|type|remark|
+|-|-|-|
+|deviceids|array of string|
 
-> res = resp.json()
+device status:
 
-> print res['result'], res['error']
+|name|type|remark|
+|id|string|
+|nid|integer|network id|
+|name|string|
+|moduleid|string|
+|device_no|string|device type|
+|vals|array of number/string|depends upon device type|
 
-> in this example, We are asking for system returning last 24 hours data with 5 minutes interval.
+only device with valid network id (a.k.a nid > 0) will be returned
+
+```python
+resp = requests.post(url, json={"method": "ReadDevice", "params": [{"deviceids": ["0121221","1212111"]}], "id": 1})
+
+res = resp.json()
+
+print(res['result'])
+```
