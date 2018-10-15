@@ -118,6 +118,7 @@ parameters:
 device status:
 
 |name|type|remark|
+|-|-|-|
 |id|string|
 |nid|integer|network id|
 |name|string|
