@@ -75,18 +75,30 @@ return: sample info
 
 parameters
 
+
 |name|type|remark|
 |-|-|-|
 |deviceids|array of string|
 |sample_count|integer|optional, default is 10|
 
 result:
+
 |name|type|remark|
 |-|-|-|
 |sensorids|array of string|
 |log_tbl|json object|{sensorid: [sampling data,...]}|
 |sensors_tbl|json object|{sensorid: sensor info}|
 
+
+sampling data
+
+|name|type|remark|
+|-|-|-|
+|sensorid|string|
+|sensor_name|string|
+|deviceid|string|
+|val|double|sensor value|
+|cts|integer|created timestamp|
 
 #### &nbsp; FindSensorMinsAvgLog
 
