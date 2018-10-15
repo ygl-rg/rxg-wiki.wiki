@@ -59,7 +59,7 @@ return: device info
 
 
 ```python
-resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"deviceids": ["0121221","1212111"], "uid": "operator", "pwd": "test"}], "id": 1})
+resp = requests.post(url, json={"method": "CloseSwitch", "params": [{"arg": {"deviceid":"0123"}, "pwd": "test"}], "id": 1})
 
 res = resp.json()
 
@@ -67,15 +67,25 @@ print(res['result'])
 ```
 
 
-#### &nbsp; EnableScan
+#### &nbsp; SampleSensor
 
-> format: {"method": "EnableScan", "params": [{"deviceids": [], "scan_enabled": boolean, "uid", "pwd"}, "id": 1]
+format: {"method": "SampleSensor", "params": [{"deviceids": [], "sample_count": integer}, "id": 1]
 
-> return: "ok"
+return: sample info
 
-> this function is to enable/disable scanning devices. By default, all devices are scanned however
-> if you want to temporarily disable some devices, this function will be used. 
-> Caution: it will affect switch auto off detection and fetching sensor values.
+parameters
+
+|name|type|remark|
+|-|-|-|
+|deviceids|array of string|
+|sample_count|integer|optional, default is 10|
+
+result:
+|name|type|remark|
+|-|-|-|
+|sensorids|array of string|
+|log_tbl|json object|{sensorid: [sampling data,...]}|
+|sensors_tbl|json object|{sensorid: sensor info}|
 
 
 #### &nbsp; FindSensorMinsAvgLog
